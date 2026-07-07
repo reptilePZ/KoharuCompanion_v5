@@ -1,0 +1,23 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - run: pyinstaller --onefile --windowed --name "Koharu Companion" koharu_companion.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Koharu-Companion-Windows
+          path: dist/Koharu Companion.exe
